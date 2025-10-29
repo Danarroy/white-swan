@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --accent-red: #ff0000;
+  --accent-green: #00ff00;
+  --font-punk: 'Special Elite', monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-punk);
+  line-height: 1.6;
+  background-image: url('/grunge-texture.png');
+  background-repeat: repeat;
+  background-size: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 900;
+  color: var(--accent-red);
+  text-shadow: 1px 1px 0 #000, 2px 2px 0 var(--accent-red);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--accent-red);
+  padding-bottom: 0.25em;
+  margin-bottom: 1rem;
+  font-family: var(--font-punk);
+}
+
+a {
+  color: var(--accent-red);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-green);
+  text-shadow: 0 0 5px var(--accent-green);
+}
+
+button, .btn {
+  background-color: transparent;
+  border: 2px solid var(--accent-red);
+  color: var(--accent-red);
+  padding: 0.5em 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-punk);
+}
+
+button:hover, .btn:hover {
+  background-color: var(--accent-red);
+  color: #000;
+  box-shadow: 0 0 10px var(--accent-red);
+}
+
+.nav-links li a {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-green);
+  text-shadow: 0 0 10px var(--accent-green);
+}
+
+.event {
+  background-color: #1a1a1a;
+  border: 2px dashed var(--accent-red);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px var(--accent-red) inset;
+  transition: box-shadow 0.3s ease;
+}
+
+.event:hover {
+  box-shadow: 0 0 20px var(--accent-green) inset;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Add rough border effect */
+.rough-border {
+  border: 3px solid var(--accent-red);
+  border-style: dashed;
+  box-shadow: 2px 2px 0 #000;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+  .event {
+    border-width: 1.5px;
+  }
+
+  /* Mobile nav link enhancements */
+  .nav-link {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+
+  body {
+    line-height: 1.5;
+  }
 }
